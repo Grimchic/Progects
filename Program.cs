@@ -2,12 +2,10 @@ using System.Text;
 
 namespace RecipeBook;
 
-// Карточка рецепта: название, продукты и время готовки в минутах
 public record Recipe(string Name, List<string> Ingredients, int Time);
 
 public static class Program
 {
-    // Стопка рецептов (аналог списка recipes из Python)
     private static readonly List<Recipe> Recipes = new()
     {
         new Recipe("Омлет", new List<string> { "яйца", "молоко", "соль" }, 10),
@@ -15,7 +13,6 @@ public static class Program
         new Recipe("Паста с сыром", new List<string> { "макароны", "сыр", "сливки" }, 20),
     };
 
-    // Точка входа: главное меню (аналог main)
     public static void Main()
     {
         Console.OutputEncoding = Encoding.UTF8;
@@ -54,7 +51,7 @@ public static class Program
         }
     }
 
-    // Показывает все рецепты по порядку с номером, названием и временем (аналог show_all)
+    
     private static void ShowAll()
     {
         if (Recipes.Count == 0)
@@ -71,7 +68,7 @@ public static class Program
         }
     }
 
-    // Ищет рецепты, в которых есть введённый продукт (аналог search)
+    
     private static void Search()
     {
         Console.Write("Какой продукт ищем? ");
@@ -80,7 +77,7 @@ public static class Program
         bool foundAny = false;
         foreach (Recipe recipe in Recipes)
         {
-            // Совпадение, если введённый текст входит в название продукта (без учёта регистра)
+            
             bool hasProduct = recipe.Ingredients.Any(item => item.ToLower().Contains(product));
 
             if (hasProduct)
@@ -101,7 +98,7 @@ public static class Program
         }
     }
 
-    // Спрашивает название, продукты и время, затем добавляет рецепт в стопку (аналог add)
+    
     private static void Add()
     {
         Console.Write("Название блюда: ");
