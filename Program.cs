@@ -1,22 +1,18 @@
-using System.Text;
-
-namespace RecipeBook;
-
-public record Recipe(string Name, List<string> Ingredients, int Time);
-
-public static class Program
+public class Program
 {
-    private static readonly List<Recipe> Recipes = new()
+    private static List<string> names = new List<string> { "Омлет", "Овощной салат", "Паста с сыром" };
+    private static List<List<string>> ingredients = new List<List<string>>
     {
-        new Recipe("Омлет", new List<string> { "яйца", "молоко", "соль" }, 10),
-        new Recipe("Овощной салат", new List<string> { "помидоры", "огурцы", "масло" }, 15),
-        new Recipe("Паста с сыром", new List<string> { "макароны", "сыр", "сливки" }, 20),
+        new List<string> { "яйца", "молоко", "соль" },
+        new List<string> { "помидоры", "огурцы", "масло" },
+        new List<string> { "макароны", "сыр", "сливки" }
     };
+    private static List<int> times = new List<int> { 10, 15, 20 };
 
-    public static void Main()
+    public static void Main(string[] args)
     {
-        Console.OutputEncoding = Encoding.UTF8;
-        Console.InputEncoding = Encoding.UTF8;
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        Console.InputEncoding = System.Text.Encoding.UTF8;
 
         while (true)
         {
@@ -27,67 +23,77 @@ public static class Program
             Console.WriteLine("0 - выход");
 
             Console.Write("Выбери пункт: ");
-            string? choice = Console.ReadLine();
-            if (choice is null) return; // конец ввода (например, Ctrl+Z / Ctrl+D)
+            string choice = Console.ReadLine();
 
-            switch (choice)
+            if (choice == "1")
             {
-                case "1":
-                    ShowAll();
-                    break;
-                case "2":
-                    Search();
-                    break;
-                case "3":
-                    Add();
-                    break;
-                case "0":
-                    Console.WriteLine("Пока");
-                    return;
-                default:
-                    Console.WriteLine("Такого пункта нет");
-                    break;
+                ShowAll();
+            }
+            else if (choice == "2")
+            {
+                Search();
+            }
+            else if (choice == "3")
+            {
+                Add();
+            }
+            else if (choice == "0")
+            {
+                Console.WriteLine("Пока");
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Такого пункта нет");
             }
         }
     }
 
-    
     private static void ShowAll()
     {
-        if (Recipes.Count == 0)
+        if (names.Count == 0)
         {
             Console.WriteLine("Книга пустая");
             return;
         }
 
-        int number = 1;
-        foreach (Recipe recipe in Recipes)
+        for (int i = 0; i < names.Count; i++)
         {
-            Console.WriteLine($"{number}. {recipe.Name} - {recipe.Time} мин");
-            number++;
+            Console.WriteLine($"{i + 1}. {names[i]} - {times[i]} мин");
         }
     }
 
-    
     private static void Search()
     {
         Console.Write("Какой продукт ищем? ");
-        string product = (Console.ReadLine() ?? "").ToLower();
+        string product = Console.ReadLine();
+        if (product == null)
+        {
+            product = "";
+        }
+        product = product.ToLower();
 
         bool foundAny = false;
-        foreach (Recipe recipe in Recipes)
+        for (int i = 0; i < names.Count; i++)
         {
-            
-            bool hasProduct = recipe.Ingredients.Any(item => item.ToLower().Contains(product));
+            bool hasProduct = false;
+            for (int j = 0; j < ingredients[i].Count; j++)
+            {
+                if (ingredients[i][j].ToLower().Contains(product))
+                {
+                    hasProduct = true;
+                    break;
+                }
+            }
 
             if (hasProduct)
             {
                 foundAny = true;
-                Console.WriteLine(recipe.Name);
+                Console.WriteLine(names[i]);
                 Console.WriteLine("Продукты:");
-                foreach (string item in recipe.Ingredients)
+                for (int j = 0; j < ingredients[i].Count; j++)
                 {
-                    Console.WriteLine("  " + item);
+                    Console.WriteLine("  " + ingredients[i][j]);
                 }
             }
         }
@@ -98,32 +104,42 @@ public static class Program
         }
     }
 
-    
     private static void Add()
     {
         Console.Write("Название блюда: ");
-        string name = Console.ReadLine() ?? "";
-        if (name == "")
+        string name = Console.ReadLine();
+        if (string.IsNullOrWhiteSpace(name))
         {
             Console.WriteLine("Название пустое, рецепт не сохранён");
             return;
         }
 
         Console.Write("Продукты через запятую: ");
-        string text = Console.ReadLine() ?? "";
-        List<string> ingredients = text.Split(',')
-                                       .Select(item => item.Trim())
-                                       .ToList();
+        string text = Console.ReadLine();
+        if (text == null)
+        {
+            text = "";
+        }
+
+        string[] parts = text.Split(',');
+        List<string> ingList = new List<string>();
+        for (int i = 0; i < parts.Length; i++)
+        {
+            ingList.Add(parts[i].Trim());
+        }
 
         Console.Write("Сколько минут готовить? ");
-        string timeText = Console.ReadLine() ?? "";
-        if (timeText.Length == 0 || !timeText.All(char.IsDigit) || !int.TryParse(timeText, out int time))
+        string timeText = Console.ReadLine();
+        int time;
+        if (!int.TryParse(timeText, out time) || time < 0)
         {
             Console.WriteLine("Время нужно написать цифрами");
             return;
         }
 
-        Recipes.Add(new Recipe(name, ingredients, time));
+        names.Add(name);
+        ingredients.Add(ingList);
+        times.Add(time);
         Console.WriteLine("Рецепт добавлен");
     }
 }
