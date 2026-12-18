@@ -1,13 +1,13 @@
 public class Program
 {
-    private static List<string> names = new List<string> { "Омлет", "Овощной салат", "Паста с сыром" };
-    private static List<List<string>> ingredients = new List<List<string>>
-    {
-        new List<string> { "яйца", "молоко", "соль" },
-        new List<string> { "помидоры", "огурцы", "масло" },
-        new List<string> { "макароны", "сыр", "сливки" }
-    };
-    private static List<int> times = new List<int> { 10, 15, 20 };
+    private static List<string> names = ["Омлет", "Овощной салат", "Паста с сыром"];
+    private static List<List<string>> ingredients =
+    [
+        ["яйца", "молоко", "соль"],
+        ["помидоры", "огурцы", "масло"],
+        ["макароны", "сыр", "сливки"]
+    ];
+    private static List<int> times = [10, 15, 20];
 
     public static void Main(string[] args)
     {
@@ -122,7 +122,7 @@ public class Program
         }
 
         string[] parts = text.Split(',');
-        List<string> ingList = new List<string>();
+        List<string> ingList = [];
         for (int i = 0; i < parts.Length; i++)
         {
             ingList.Add(parts[i].Trim());
